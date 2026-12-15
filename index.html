@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
+    <meta name="theme-color" content="#0d0d0d">
+    <meta name="color-scheme" content="dark">
+    <title>Сравнительный гид Apple — iPhone, Watch, AirPods</title>
+    <meta name="description" content="Интерактивный мобильный справочник технических характеристик и визуальных отличий линеек iPhone 13–18 Pro, Apple Watch SE 2–Ultra 4 и AirPods 2–Pro 3.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header>
+        <div class="container header-inner">
+            <a href="#" class="logo">
+                <span class="logo-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="5" y="2" width="14" height="20" rx="3"></rect>
+                        <line x1="10" y1="5.5" x2="14" y2="5.5"></line>
+                    </svg>
+                </span>
+                <span>Apple Guide</span>
+            </a>
+
+            <nav class="header-nav" aria-label="Быстрые действия">
+                <button type="button" class="header-pill" id="headerCompareBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3" y="4" width="7" height="16" rx="1.5"></rect>
+                        <rect x="14" y="4" width="7" height="16" rx="1.5"></rect>
+                    </svg>
+                    <span>Сравнение</span>
+                    <span class="compare-count-pill" id="headerCompareCount">0/2</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h1>Сравнительный гид Apple</h1>
+            <p>Визуальные отличия корпусов, короткие подсказки «Что изменилось» и проверенные спецификации для быстрых консультаций и подбора устройств.</p>
+        </section>
+
+        <section id="catalog" class="toolbar-section" aria-label="Фильтры и поиск">
+            <div class="toolbar-top">
+                <div class="segment-scroll">
+                    <div class="segment-control" id="categorySegments" role="tablist" aria-label="Категория устройств">
+                        <div class="segment-indicator" id="segmentIndicator" aria-hidden="true"></div>
+                        <button type="button" class="segment-btn active" role="tab" aria-selected="true" data-tab="iphone">
+                            <span>iPhone</span>
+                            <span class="segment-count">11</span>
+                        </button>
+                        <button type="button" class="segment-btn" role="tab" aria-selected="false" data-tab="watch">
+                            <span>Watch</span>
+                            <span class="segment-count">10</span>
+                        </button>
+                        <button type="button" class="segment-btn" role="tab" aria-selected="false" data-tab="airpods">
+                            <span>AirPods</span>
+                            <span class="segment-count">7</span>
+                        </button>
+                        <button type="button" class="segment-btn" role="tab" aria-selected="false" data-tab="cheatsheets">
+                            <span>Шпаргалки</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="search-box">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input
+                        type="search"
+                        id="searchInput"
+                        class="search-input"
+                        placeholder="Поиск: 120 Гц, USB-C, IP57..."
+                        enterkeyhint="search"
+                        autocomplete="off"
+                        aria-label="Поиск по моделям и характеристикам"
+                    >
+                    <button type="button" class="search-clear" id="searchClear" aria-label="Очистить поиск">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="subfilters-row" id="subfiltersRow">
+                <div class="subfilters" id="subfiltersContainer"></div>
+            </div>
+
+            <div class="preset-row" id="presetRow"></div>
+        </section>
+
+        <section class="catalog-section" aria-live="polite">
+            <div id="viewPanel" class="view-panel"></div>
+        </section>
+    </main>
+
+    <!-- Floating Bottom Compare Dock -->
+    <div class="compare-dock" id="compareDock" role="region" aria-label="Панель сравнения моделей">
+        <div class="compare-dock-slots" id="compareDockSlots"></div>
+        <div class="dock-actions">
+            <button type="button" class="dock-open-btn" id="dockOpenBtn" disabled>Сравнить рядом</button>
+            <button type="button" class="dock-clear-btn" id="dockClearBtn" aria-label="Очистить сравнение">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Side-by-Side 2-Model Comparison Modal -->
+    <div class="modal-overlay" id="compareModal" role="dialog" aria-modal="true" aria-labelledby="compareModalTitle" aria-hidden="true">
+        <div class="compare-sheet">
+            <div class="compare-sheet-header">
+                <h2 id="compareModalTitle">Сравнение моделей бок о бок</h2>
+                <button type="button" class="modal-close-btn" id="compareModalClose" aria-label="Закрыть сравнение">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div id="compareModalBody"></div>
+        </div>
+    </div>
+
+    <!-- Fullscreen Image Lightbox -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Просмотр фото устройства">
+        <button type="button" class="lightbox-close-btn" id="lightboxClose" aria-label="Закрыть фото">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        </button>
+        <figure class="lightbox-figure">
+            <img src="" alt="" id="lightboxImg">
+            <figcaption class="lightbox-caption">
+                <strong id="lightboxTitle"></strong>
+                <span id="lightboxSub"></span>
+            </figcaption>
+        </figure>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
